@@ -122,18 +122,21 @@ Interpreting bind:
     }{\Gamma \vdash x \leftarrow M; N : \plkw{T}~B}}
     &: \dbracket{\Gamma} \to \dbracket{\plkw{T}}(\dbracket{B}) \\ 
     = \dbracket{\Gamma} &\mor{\langle \id, \dbracket{M} \rangle} \dbracket{\Gamma} \times \dbracket{\plkw{T}}(\dbracket{A}) \\
-    &\mor{\text{strength}} \dbracket{T}(\dbracket{\Gamma} \times \dbracket{A}) \\ 
+    &\mor{\text{strength}} \dbracket{\plkw{T}}(\dbracket{\Gamma} \times \dbracket{A}) \\ 
     &\mor{\dbracket{\plkw{T}}(\dbracket{N})} \dbracket{\plkw{T}} \Big( \dbracket{\plkw{T}}(\dbracket{B}) \Big) \\
     &\mor{\mu} \dbracket{\plkw{T}}(\dbracket{B})
 \end{align*}
 
-% \marginnote{\url{http://blog.sigfpe.com/2023/08/what-does-it-mean-for-monad-to-be-strong.html}}
-% \begin{lstlisting}
-% strength :: Monad m => (x, m y) -> m (x, y)
-% strength (x, my) = do
-%   y <- my
-%   return (x, y)
-% \end{lstlisting}
+\begin{marginfigure}
+\begin{lstlisting}[numbers=none,basicstyle=\ttfamily\scriptsize]
+strength :: Monad m
+  => (x, m y) -> m (x, y)
+strength (x, my) = do
+  y <- my
+  return (x, y)
+\end{lstlisting}
+\url{http://blog.sigfpe.com/2023/08/what-does-it-mean-for-monad-to-be-strong.html}
+\end{marginfigure}
 
 \section{What's the problem?}
 \begin{quote}
@@ -276,7 +279,7 @@ Let's see first how every adjunction forms a monad:
     Consider functors $F : \calC \to \calD$ and $G : \calD \to \calC$ 
     where $F \dashv G$. Then, there is a unit to the 
     adjunction $\eta : \id_C \Rightarrow G \circ F$ 
-    and co-unit $\nu : F \circ G \Rightarrow \id_D$.
+    and co-unit $\epsilon : F \circ G \Rightarrow \id_D$.
     Then, there is a monad $(T, \eta, \mu)$:
     \begin{itemize}[noitemsep]
         \item Endofunctor $T$ given by the roundtrip $T = G \circ F$
